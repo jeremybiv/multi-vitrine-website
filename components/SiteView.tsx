@@ -1,6 +1,7 @@
 import ContactForm from "./ContactForm";
 import type { SiteRecord } from "@/lib/db";
-import { resolveTheme } from "@/lib/themes";
+import MobileNav from "./MobileNav";
+import { resolveTheme, pexels } from "@/lib/themes";
 
 const initiales = (s: string) =>
   s.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
@@ -33,6 +34,9 @@ const css = `
  background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 78%,#000) 0%,var(--primary) 55%,color-mix(in srgb,var(--primary) 70%,#000) 100%)}
 .sv .hero:before{content:"";position:absolute;inset:0;opacity:.14;
  background-image:repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 26px)}
+.sv .hero .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.sv .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 72%,transparent),color-mix(in srgb,var(--primary) 62%,transparent) 50%,color-mix(in srgb,var(--primary) 82%,transparent))}
+.sv .hero.photo:before{display:none}
 .sv .hero .in{position:relative;max-width:880px;padding:110px 20px 70px}
 .sv .hero .kicker{display:inline-block;font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:.9;margin-bottom:18px;border-bottom:2px solid var(--accent);padding-bottom:6px}
 .sv .hero h1{font-size:clamp(32px,5.5vw,60px);font-weight:700;line-height:1.12;letter-spacing:-1px;margin-bottom:22px}
@@ -47,9 +51,12 @@ const css = `
 .sv .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;max-width:1000px;margin:0 auto}
 .sv .card{background:#fff;border-radius:8px;box-shadow:0 2px 15px rgba(0,0,0,.07);overflow:hidden;transition:transform .25s,box-shadow .25s}
 .sv .card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.sv .card .vis{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.95);font-family:var(--heading);font-weight:700;font-size:64px;
+.sv .card .vis{position:relative;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.95);font-family:var(--heading);font-weight:700;font-size:64px;
  background:linear-gradient(135deg,var(--primary),var(--accent))}
+.sv .card .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sv .card:hover .vis img{transform:scale(1.08)}
 .sv .card .tx{padding:24px}
+.sv .burger{display:none}
 .sv .card h3{font-size:20px;color:var(--primary);margin-bottom:8px;font-weight:700}
 .sv .card p{margin:0;color:#6b6a6d;font-size:15px}
 .sv .team .card{text-align:center;padding:32px;box-shadow:0 2px 15px rgba(0,0,0,.07)}
@@ -81,7 +88,8 @@ const css = `
 .sv footer a:hover{color:var(--accentSoft)}
 .sv footer .bar{border-top:1px solid rgba(255,255,255,.18);padding-top:20px;font-size:13px;opacity:.75;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media (max-width:820px){
- .sv nav.menu a.l{display:none}
+ .sv nav.menu{display:none}
+ .sv .burger{display:block}
  .sv .contact{grid-template-columns:1fr}
  .sv .row2{grid-template-columns:1fr}
  .sv section.sec{padding:56px 0}
@@ -111,6 +119,7 @@ export default function SiteView({ site }: { site: SiteRecord }) {
     openingHours: c.horaires,
     address: { "@type": "PostalAddress", streetAddress: c.adresse, addressLocality: c.ville, addressCountry: "FR" },
   };
+  const imgs = c.photos.length ? c.photos : t.photos.map((id, i) => pexels(id, i === 0 ? 1600 : 800));
   const nav: [string, string][] = [["Accueil", "#accueil"], ["Services", "#services"]];
   if (c.equipe.length) nav.push(["Équipe", "#equipe"]);
   nav.push(["Contact", "#contact"]);
@@ -120,7 +129,8 @@ export default function SiteView({ site }: { site: SiteRecord }) {
       <style dangerouslySetInnerHTML={{ __html: css }} />
       {site.demo && <div className="demo">Aperçu de démonstration : ce site n'est pas public.</div>}
 
-      <div className="hero" id="accueil">
+      <div className={`hero${imgs[0] ? " photo" : ""}`} id="accueil">
+        {imgs[0] && <><div className="bg" style={{ backgroundImage: `url(${imgs[0]})` }} /><div className="veil" /></>}
         <header className="top">
           <div className="wrap">
             <a className="logo" href="#accueil"><b>{c.nom}</b><span>{c.metier}</span></a>
@@ -128,6 +138,7 @@ export default function SiteView({ site }: { site: SiteRecord }) {
               {nav.map(([l, h]) => <a key={h} className="l" href={h}>{l}</a>)}
               <a className="btn small" href="#contact">Demander un devis</a>
             </nav>
+            <MobileNav links={nav} />
           </div>
         </header>
         <div className="in">
@@ -148,12 +159,16 @@ export default function SiteView({ site }: { site: SiteRecord }) {
             <p>{c.description}</p>
           </div>
           <div className="grid4">
-            {c.services.map((s) => (
+            {c.services.map((s, i) => {
+              const cardImgs = imgs.length > 1 ? imgs.slice(1) : [];
+              const img = cardImgs.length ? cardImgs[i % cardImgs.length] : undefined;
+              return (
               <div className="card" key={s.titre}>
-                <div className="vis">{initiales(s.titre)}</div>
+                <div className="vis">{img ? <img src={img} alt={s.titre} loading="lazy" /> : initiales(s.titre)}</div>
                 <div className="tx"><h3>{s.titre}</h3><p>{s.texte}</p></div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

@@ -12,6 +12,8 @@ export const SiteContent = z.object({
   adresse: z.string().max(200).optional(),
   anciennete: z.string().max(60).optional(), // ex. "depuis plus de 20 ans"
   equipe: z.array(z.object({ nom: z.string(), role: z.string(), texte: z.string().max(200).optional() })).max(4).default([]),
+  // URLs https des photos du client (hero = 1re, puis cartes services). Absent = photos par défaut du métier.
+  photos: z.array(z.string().url().startsWith("https://")).max(6).default([]),
   telephone: z.string().optional(),
   email: z.string().email().optional(),
   horaires: z.string().optional(),
