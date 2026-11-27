@@ -1,13 +1,16 @@
 "use client";
 import { useState } from "react";
 
-export default function ContactForm({ siteId, couleur }: { siteId: string; couleur: string }) {
+export default function ContactForm({ siteId, services, nom }: { siteId: string; services: string[]; nom: string }) {
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
     setState("sending");
-    const f = new FormData(e.currentTarget);
+    const f = new FormData(form);
+    const prestation = String(f.get("prestation") || "");
+    const message = String(f.get("message") || "");
     const res = await fetch("/api/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -16,27 +19,37 @@ export default function ContactForm({ siteId, couleur }: { siteId: string; coule
         nom: f.get("nom"),
         email: f.get("email"),
         telephone: f.get("telephone"),
-        message: f.get("message"),
+        message: (prestation ? `[${prestation}] ` : "") + message,
         website: f.get("website"), // piège anti-spam : doit rester vide
       }),
     });
     setState(res.ok ? "ok" : "error");
-    if (res.ok) e.currentTarget.reset();
+    if (res.ok) form.reset();
   }
 
-  const field = { width: "100%", padding: 10, border: "1px solid #DADCE0", borderRadius: 6, fontSize: 16, boxSizing: "border-box" as const, fontFamily: "inherit" };
   return (
-    <form onSubmit={onSubmit} style={{ display: "grid", gap: 12 }}>
-      <input name="nom" placeholder="Votre nom" required maxLength={120} style={field} />
-      <input name="email" type="email" placeholder="Email" maxLength={200} style={field} />
-      <input name="telephone" type="tel" placeholder="Téléphone" maxLength={40} style={field} />
-      <textarea name="message" placeholder="Votre demande" required rows={4} maxLength={2000} style={field} />
+    <form onSubmit={onSubmit} className="form">
+      <h3>Demande de devis</h3>
+      <label>Nom complet *<input name="nom" placeholder="Votre nom" required maxLength={120} /></label>
+      <div className="row2">
+        <label>Email<input name="email" type="email" placeholder="votre@email.fr" maxLength={200} /></label>
+        <label>Téléphone<input name="telephone" type="tel" placeholder="06 00 00 00 00" maxLength={40} /></label>
+      </div>
+      <label>Type de prestation
+        <select name="prestation" defaultValue="">
+          <option value="">Sélectionnez</option>
+          {services.map((s) => <option key={s} value={s}>{s}</option>)}
+          <option value="Autre">Autre</option>
+        </select>
+      </label>
+      <label>Votre projet *<textarea name="message" placeholder="Décrivez votre besoin" required rows={4} maxLength={1800} /></label>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} />
-      <button type="submit" disabled={state === "sending"} style={{ background: couleur, color: "#FFFFFF", border: 0, padding: "12px 24px", borderRadius: 6, fontSize: 16, fontWeight: "bold", cursor: "pointer" }}>
-        {state === "sending" ? "Envoi..." : "Demander un devis"}
+      <p className="rgpd">En envoyant ce formulaire, vous acceptez que vos données soient utilisées par {nom} pour répondre à votre demande.</p>
+      <button type="submit" disabled={state === "sending"} className="btn primary">
+        {state === "sending" ? "Envoi..." : "Envoyer la demande"}
       </button>
-      {state === "ok" && <p style={{ margin: 0, color: "#0B8043" }}>Merci, votre demande a bien été envoyée.</p>}
-      {state === "error" && <p style={{ margin: 0, color: "#B3261E" }}>Une erreur est survenue, merci d'appeler directement.</p>}
+      {state === "ok" && <p className="ok">Merci, votre demande a bien été envoyée.</p>}
+      {state === "error" && <p className="ko">Une erreur est survenue, merci d'appeler directement.</p>}
     </form>
   );
 }

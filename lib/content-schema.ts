@@ -9,10 +9,17 @@ export const SiteContent = z.object({
   description: z.string().min(40).max(600),
   services: z.array(z.object({ titre: z.string(), texte: z.string().max(240) })).min(3).max(8),
   zone: z.array(z.string()).max(12).default([]),
+  adresse: z.string().max(200).optional(),
+  anciennete: z.string().max(60).optional(), // ex. "depuis plus de 20 ans"
+  equipe: z.array(z.object({ nom: z.string(), role: z.string(), texte: z.string().max(200).optional() })).max(4).default([]),
   telephone: z.string().optional(),
   email: z.string().email().optional(),
   horaires: z.string().optional(),
   faq: z.array(z.object({ q: z.string(), r: z.string() })).max(6).default([]),
-  theme: z.object({ couleur: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#1F6B4F") }).default({ couleur: "#1F6B4F" }),
+  // preset : menuiserie, plomberie, electricite, maconnerie, peinture, couverture, jardinage, chauffage, carrelage, serrurerie, defaut.
+  // Absent = déduit automatiquement du métier.
+  theme: z
+    .object({ preset: z.string().optional(), couleur: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional() })
+    .default({}),
 });
 export type SiteContent = z.infer<typeof SiteContent>;
