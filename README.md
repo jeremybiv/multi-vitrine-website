@@ -12,9 +12,16 @@ Le nom de domaine appelé détermine le site (middleware), le contenu vient d'un
 - Démos : wildcard `*.ROOT_DOMAIN` vers Vercel (aucun DNS par prospect, pages en noindex).
 - Clients : domaine ajouté au projet via l'API Vercel après paiement, puis CNAME chez le client.
 
+## Aperçu et API admin
+- Aperçu par slug (noindex, sans domaine) : `/preview/<slug>`, par exemple `/preview/demo-plomberie`.
+- `POST /api/admin/sites` (Bearer `ADMIN_API_KEY`) : crée ou met à jour un site `{ slug, status, content }`, le contenu est validé par `lib/content-schema.ts`.
+- `POST /api/admin/domains` : rattache un domaine client au projet Vercel et renvoie le CNAME à poser ; `GET ?hostname=` met à jour la vérification.
+- `POST /api/lead` : formulaire de contact des sites (anti-spam par champ piège), écrit dans la table `leads`.
+
 ## Structure
 - `middleware.ts` : réécriture hostname vers `/sites/[host]`
 - `app/sites/[host]/page.tsx` : rendu du site
 - `lib/content-schema.ts` : contrat du JSON généré par Claude
+- `components/SiteView.tsx` : template unique, piloté par le JSON
 - `lib/db.ts` : accès Neon
 - `db/schema.sql` : tables prospects, sites, domains, leads
