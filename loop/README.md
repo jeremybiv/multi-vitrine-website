@@ -1,0 +1,34 @@
+# Boucle de prospection
+
+```
+registre 74 → score → 5 à 10 / jour → dossier vérifié → brief → contenu JSON → relecture ─┐
+                                                              ▲────────── échec ─────────┘ (3 essais max)
+→ aperçu privé → ta décision dans le Google Sheet → oui : brouillon de mail · non : mis de côté · non + commentaire : reconstruit
+```
+
+Claude ne produit que du JSON validé par `lib/content-schema.ts` ; le rendu reste le template du dépôt. **Rien n'est envoyé automatiquement.**
+
+## Installation (une fois)
+1. Node 22.9 ou plus, Claude Code connecté (`claude`), `npm install`.
+2. Google Sheet de suivi : Extensions > Apps Script, coller `loop/apps-script.gs`. Paramètres du projet > Propriétés du script : `SECRET` = une longue chaîne aléatoire. Déployer > Application Web, exécuter en tant que « Moi », accès « Tout le monde ». Copier l'URL `/exec`.
+3. `cp loop/.env.example loop/.env` et remplir.
+4. Vercel : `ADMIN_API_KEY` et `PREVIEW_SECRET` (mêmes valeurs que `loop/.env`), puis redéployer.
+
+## Chaque jour
+```
+npm run boucle:liste       # voir le classement, sans rien écrire
+npm run boucle:jour        # recherche, construit, contrôle, publie les aperçus
+# dans le Sheet : colonne N « décision » = oui / non (+ commentaire en O pour faire corriger)
+npm run boucle:decisions   # applique tes réponses
+```
+Réglages dans `loop/config.json`. Dossiers et état local dans `loop/data/` (non commité).
+
+## Garde-fous
+- Exclus : entreprises non diffusibles, opposées à la prospection, entreprises individuelles.
+- Téléphone et email gardés seulement s'ils figurent dans la page citée.
+- Le relecteur refuse chiffres sans source, labels ou superlatifs inventés, photos hors dossier.
+- Aperçus en brouillon, noindex, bandeau « Démo non officielle ».
+- Les photos reprises du site d'un prospect servent à la maquette privée : obtenir son accord avant toute mise en ligne.
+
+## Modèles visuels
+`/modeles/panorama`, `/modeles/cadre`, `/modeles/crepuscule` (entreprises fictives). Un film de fond s'ajoute via `immersif.film` (MP4 https).

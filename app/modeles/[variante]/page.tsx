@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import SiteView from "@/components/SiteView";
+import { SiteContent } from "@/lib/content-schema";
+
+// Vitrine des trois directions artistiques, avec des entreprises fictives (aucune base requise).
+export const metadata: Metadata = { title: "Modèles", robots: { index: false, follow: false } };
+
+const services = [
+  { titre: "Étude et conseil", texte: "Visite sur place, relevé des besoins et proposition détaillée avant tout engagement." },
+  { titre: "Fabrication", texte: "Réalisation sur mesure à l'atelier, avec des matériaux choisis pour le climat de montagne." },
+  { titre: "Pose et suivi", texte: "Installation soignée, nettoyage du chantier et interlocuteur unique après la livraison." },
+];
+
+const EXEMPLES = {
+  panorama: { nom: "Atelier Exemple", metier: "Paysagiste", immersif: { variante: "panorama", titre: "Du jardin. Jusqu'aux cimes.", chiffres: [{ valeur: "74", label: "Haute-Savoie, notre terrain" }, { valeur: "3", label: "étapes du devis à la pose" }] } },
+  cadre: { nom: "Maison Exemple", metier: "Chauffagiste", immersif: { variante: "cadre", titre: "La chaleur face aux sommets", surtitre: "Respirez" } },
+  crepuscule: { nom: "Usinage Exemple", metier: "Décolletage de précision", immersif: { variante: "crepuscule", titre: "La précision veille dans la vallée." } },
+} as const;
+
+export default async function Modele({ params }: { params: Promise<{ variante: string }> }) {
+  const { variante } = await params;
+  if (!Object.hasOwn(EXEMPLES, variante)) notFound();
+  const e = EXEMPLES[variante as keyof typeof EXEMPLES];
+  const content = SiteContent.parse({
+    ...e,
+    ville: "Cluses",
+    accroche: "Un savoir-faire local, du premier croquis à la livraison.",
+    description: "Entreprise fictive servant à présenter le modèle. Une équipe de la vallée de l'Arve qui accompagne particuliers et professionnels.",
+    services,
+    zone: ["Cluses", "Bonneville", "Sallanches", "Scionzier"],
+  });
+  return <SiteView site={{ id: "00000000-0000-0000-0000-000000000000", slug: `modele-${variante}`, content, demo: true }} />;
+}

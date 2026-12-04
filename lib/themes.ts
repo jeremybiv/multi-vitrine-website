@@ -29,11 +29,15 @@ export const THEMES: Record<string, Theme> = {
   chauffage: { id: "chauffage", primary: "#8A2D1F", accent: "#E07B2E", soft: "#FBF2EE", heading: GEO, body: SANS, photos: ["7859953", "29226620"] },
   carrelage: { id: "carrelage", primary: "#2E4057", accent: "#4DA3A3", soft: "#F0F4F7", heading: SERIF, body: SANS, photos: [] },
   serrurerie: { id: "serrurerie", primary: "#22313F", accent: "#C0392B", soft: "#F2F3F4", heading: IMPACT, body: SANS, photos: [] },
+  industrie: { id: "industrie", primary: "#1B2430", accent: "#E9B568", soft: "#F2F3F5", heading: GEO, body: SANS, photos: [] },
+  hotel: { id: "hotel", primary: "#22304F", accent: "#E9B568", soft: "#F4F1EC", heading: SERIF, body: SANS, photos: [] },
   defaut: { id: "defaut", primary: "#2B3A4A", accent: "#2E86AB", soft: "#F3F5F7", heading: GEO, body: SANS, photos: [] },
 };
 
 // Mots-clés (sans accents, minuscules) -> thème.
 const RULES: [RegExp, string][] = [
+  [/decollet|usinage|mecani|precision|industri|tournage|fraisage/, "industrie"],
+  [/hotel|chalet|spa\b|restaurant|gite|hebergement/, "hotel"],
   [/menuis|ebenist|charpent|bois/, "menuiserie"],
   [/plomb|sanitaire|depann.*eau/, "plomberie"],
   [/electri/, "electricite"],
@@ -55,3 +59,12 @@ export function resolveTheme(metier: string, preset?: string, couleur?: string):
     ? { ...base, primary: couleur }
     : base;
 }
+
+export type Variante = "panorama" | "cadre" | "crepuscule";
+
+// Direction artistique du hero quand le contenu n'en impose pas.
+const VARIANTES: Record<string, Variante> = {
+  industrie: "crepuscule", menuiserie: "crepuscule", couverture: "crepuscule", serrurerie: "crepuscule", electricite: "crepuscule",
+  plomberie: "cadre", chauffage: "cadre", carrelage: "cadre", peinture: "cadre", hotel: "cadre",
+};
+export const resolveVariante = (themeId: string, choisie?: Variante): Variante => choisie ?? VARIANTES[themeId] ?? "panorama";

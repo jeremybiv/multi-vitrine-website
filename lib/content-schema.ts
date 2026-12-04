@@ -18,8 +18,20 @@ export const SiteContent = z.object({
   email: z.string().email().optional(),
   horaires: z.string().optional(),
   faq: z.array(z.object({ q: z.string(), r: z.string() })).max(6).default([]),
-  // preset : menuiserie, plomberie, electricite, maconnerie, peinture, couverture, jardinage, chauffage, carrelage, serrurerie, defaut.
+  // preset : menuiserie, plomberie, electricite, maconnerie, peinture, couverture, jardinage, chauffage, carrelage, serrurerie, industrie, hotel, defaut.
   // Absent = déduit automatiquement du métier.
+  // Hero immersif et récit au scroll (tout est optionnel : un ancien contenu reste valide).
+  immersif: z
+    .object({
+      variante: z.enum(["panorama", "cadre", "crepuscule"]).optional(),
+      titre: z.string().min(8).max(60).optional(), // gros titre, ex. "Usiné au micron. Au pied du Môle."
+      chapo: z.string().min(30).max(200).optional(),
+      surtitre: z.string().max(40).optional(),
+      chiffres: z.array(z.object({ valeur: z.string().max(8), label: z.string().max(48) })).max(3).default([]),
+      film: z.string().url().startsWith("https://").optional(), // boucle MP4 muette de quelques secondes
+      histoire: z.array(z.object({ titre: z.string().max(60), texte: z.string().max(280), photo: z.string().url().startsWith("https://").optional() })).max(4).default([]),
+    })
+    .default({}),
   theme: z
     .object({ preset: z.string().optional(), couleur: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional() })
     .default({}),

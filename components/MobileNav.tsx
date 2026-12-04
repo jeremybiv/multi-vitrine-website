@@ -16,7 +16,7 @@ export default function MobileNav({ links }: { links: [string, string][] }) {
         {open ? "✕" : "☰"}
       </button>
       {open && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: 80, background: "var(--primary)", padding: "8px 20px 20px", boxShadow: "0 12px 30px rgba(0,0,0,.25)" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 70, background: "var(--primary)", zIndex: 10, padding: "8px 20px 20px", boxShadow: "0 12px 30px rgba(0,0,0,.25)" }}>
           {links.map(([l, h]) => (
             <a key={h} href={h} onClick={() => setOpen(false)} style={{ display: "block", color: "#FBFBFB", textDecoration: "none", padding: "14px 0", borderBottom: "1px solid rgba(255,255,255,.15)", fontWeight: 500 }}>{l}</a>
           ))}

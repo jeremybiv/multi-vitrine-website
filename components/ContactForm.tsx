@@ -1,8 +1,24 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function ContactForm({ siteId, services, nom }: { siteId: string; services: string[]; nom: string }) {
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
+
+  const ref = useRef<HTMLFormElement>(null);
+
+  // Reprend les choix faits dans la barre du hero.
+  useEffect(() => {
+    const fill = (e: Event) => {
+      const d = (e as CustomEvent<{ prestation: string; commune: string; date: string }>).detail;
+      const f = ref.current;
+      if (!f) return;
+      (f.elements.namedItem("prestation") as HTMLSelectElement).value = d.prestation;
+      const m = f.elements.namedItem("message") as HTMLTextAreaElement;
+      if (!m.value) m.value = `Projet à ${d.commune}${d.date ? `, souhaité pour le ${d.date.split("-").reverse().join("/")}` : ""}. `;
+    };
+    window.addEventListener("devis", fill);
+    return () => window.removeEventListener("devis", fill);
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -28,7 +44,7 @@ export default function ContactForm({ siteId, services, nom }: { siteId: string;
   }
 
   return (
-    <form onSubmit={onSubmit} className="form">
+    <form ref={ref} onSubmit={onSubmit} className="form">
       <h3>Demande de devis</h3>
       <label>Nom complet *<input name="nom" placeholder="Votre nom" required maxLength={120} /></label>
       <div className="row2">

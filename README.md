@@ -22,6 +22,9 @@ Le nom de domaine appelé détermine le site (middleware), le contenu vient d'un
 - `middleware.ts` : réécriture hostname vers `/sites/[host]`
 - `app/sites/[host]/page.tsx` : rendu du site
 - `lib/content-schema.ts` : contrat du JSON généré par Claude
-- `components/SiteView.tsx` : template unique, piloté par le JSON
+- `components/SiteView.tsx` : template immersif (3 variantes), piloté par le JSON
 - `lib/db.ts` : accès Neon
 - `db/schema.sql` : tables prospects, sites, domains, leads
+
+## Boucle de prospection
+Voir [loop/README.md](loop/README.md).
