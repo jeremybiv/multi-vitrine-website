@@ -48,6 +48,7 @@ export default function SiteView({ site }: { site: SiteRecord }) {
 
       <div className="hero" id="accueil">
         <HeroStage photo={imgs[0]} film={im.film} variante={v} />
+        {!c.photos.length && imgs.length > 0 && <small className="illus">Photos d'illustration</small>}
         <header className="nav">
           <a className="brand" href="#accueil"><b>{c.nom}</b> <small>{v === "crepuscule" ? c.ville : `${c.metier}, ${c.ville}`}</small></a>
           <nav className="links">{nav.map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>

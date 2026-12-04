@@ -58,7 +58,7 @@ export default function HeroStage({ photo, film, variante }: { photo?: string; f
         {variante === "crepuscule" && <div className="layer snow" />}
         <div className="layer veil" />
       </div>
-      {variante !== "panorama" && (
+      {film && variante !== "panorama" && (
         <div className="timecode" aria-hidden="true">
           Film 0:0{Math.floor(t)} / 0:05<i><b style={{ width: `${(t / 5) * 100}%` }} /></i>
         </div>

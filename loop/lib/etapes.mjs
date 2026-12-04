@@ -54,7 +54,7 @@ Registre : ${JSON.stringify(p)}
 Dossier vérifié : ${JSON.stringify(r)}
 Brief : ${JSON.stringify(brief)}
 Règles : français ; aucun fait, chiffre, label, certification, nom de personne ou superlatif absent du dossier ; telephone et email recopiés du dossier ou omis ; adresse = celle du registre ; "equipe" vide ; photos = uniquement des url du dossier.
-Format : {"nom","metier","ville","accroche"(10-140),"description"(40-600),"services":[3 à 6 {"titre","texte"(max 240)}],"zone":[],"adresse"?,"telephone"?,"email"?,"photos":[],"faq":[0 à 4 {"q","r"}],
+Format : {"nom","metier","ville","accroche"(10-140),"description"(40-600),"services":[2 à 6, uniquement des prestations prouvées, {"titre","texte"(max 240)}],"zone":[],"adresse"?,"telephone"?,"email"?,"photos":[],"faq":[0 à 4 {"q","r"}],
 "immersif":{"variante","titre"(8-60, deux phrases courtes qui évoquent le métier et le lieu),"chapo"(30-200),"surtitre"?(max 40),"chiffres":[0 à 3 {"valeur"(max 8),"label"(max 48)}],"histoire":[3 {"titre"(max 60),"texte"(max 280)}]},
 "theme":{"couleur"?}}
 ${remarques.length ? `La version précédente a été refusée. Corrige : ${JSON.stringify(remarques)}` : ""}`);

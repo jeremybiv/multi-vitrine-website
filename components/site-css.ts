@@ -29,6 +29,7 @@ export const css = `
 .sv .snow{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 90px,#fff,transparent),radial-gradient(2px 2px at 220px 170px,rgba(255,255,255,.8),transparent);background-size:260px 220px;opacity:.5;animation:snow 14s linear infinite}
 @keyframes snow{from{background-position:0 0,0 0,0 0}to{background-position:40px 440px,-30px 220px,20px 220px}}
 .sv .veil{background:var(--veil)}
+.sv .illus{position:absolute;right:16px;bottom:8px;z-index:3;font-size:10px;opacity:.85;color:#fff;text-shadow:0 1px 4px #000}
 .sv .relief{perspective:600px;overflow:hidden;translate:calc(var(--mx)*-18px) calc(var(--sc)*70px)}
 .sv .halo{position:absolute;left:50%;top:18%;width:70vmax;height:70vmax;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent,#E9B568) 75%,transparent),transparent 62%);animation:halo 9s ease-in-out infinite alternate}
 @keyframes halo{from{transform:scale(.85);opacity:.55}to{transform:scale(1.1) translateY(-4%);opacity:.95}}

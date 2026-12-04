@@ -7,7 +7,7 @@ export const SiteContent = z.object({
   ville: z.string().min(2),
   accroche: z.string().min(10).max(140),
   description: z.string().min(40).max(600),
-  services: z.array(z.object({ titre: z.string(), texte: z.string().max(240) })).min(3).max(8),
+  services: z.array(z.object({ titre: z.string(), texte: z.string().max(240) })).min(2).max(8), // 2 suffisent : un dossier pauvre ne doit pas obliger à inventer une 3e prestation
   zone: z.array(z.string()).max(12).default([]),
   adresse: z.string().max(200).optional(),
   anciennete: z.string().max(60).optional(), // ex. "depuis plus de 20 ans"
