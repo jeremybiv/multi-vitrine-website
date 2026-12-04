@@ -36,12 +36,15 @@ function fauxSheet() {
 
 test("boucle complète : échec puis correction, validation, brouillon, non", async () => {
   const sheet = fauxSheet(), publications = [];
-  const ent = (siren, nom) => ({ siren, nom_raison_sociale: nom, etat_administratif: "A", statut_diffusion: "O", nature_juridique: "5499", tranche_effectif_salarie: "11", date_creation: "1990-01-01", siege: { code_postal: "74300", libelle_commune: "CLUSES", adresse: "RUE DE TEST 74300 CLUSES", activite_principale: "25.62A" } });
+  const ent = (siren) => ({ siren, etat_administratif: "A", statut_diffusion: "O", nature_juridique: "5499", tranche_effectif_salarie: "11", date_creation: "1990-01-01", siege: { code_postal: "01170", libelle_commune: "GEX", adresse: "RUE DE TEST 01170 GEX", activite_principale: "43.32A" } });
+  const registre = { 111111111: ent("111111111"), 222222222: ent("222222222"), 333333333: { ...ent("333333333"), opposition_diffusion_commerciale: true }, 555555555: { ...ent("555555555"), nature_juridique: "1000" } };
+  let immersif = true;
   const srv = http.createServer((req, res) => {
     let b = "";
     req.on("data", (d) => (b += d));
     req.on("end", () => {
-      if (req.url.startsWith("/registre")) return res.end(JSON.stringify({ total_pages: 1, results: [ent("111111111", "ALPHA TEST"), ent("222222222", "=BETA TEST"), { ...ent("333333333", "REFUS"), opposition_diffusion_commerciale: true }] }));
+      if (req.url.startsWith("/registre")) return res.end(JSON.stringify({ results: [registre[new URL(req.url, "http://x").searchParams.get("q")]].filter(Boolean) }));
+      if (req.url.startsWith("/preview/")) return res.end(immersif ? '<div data-fond-immersif="decor">' : "<div>");
       if (req.url === "/sheet") return res.end(sheet.post(b));
       if (req.url === "/api/admin/sites") { publications.push(JSON.parse(b)); return res.end("{}"); }
       res.statusCode = 404; res.end();
@@ -53,20 +56,24 @@ test("boucle complète : échec puis correction, validation, brouillon, non", as
   const faux = join(d, "claude.mjs");
   writeFileSync(faux, `#!/usr/bin/env node
 let p="";process.stdin.on("data",d=>p+=d).on("end",()=>{let r;
-if(p.startsWith("Tu prépares"))r={etatSite:"absent",activite:"decolletage",produits:["axes"],telephone:"04 50 00 00 00",telephoneSource:null,photos:[],faits:[]};
+if(p.startsWith("Tu prépares"))r={etatSite:"absent",activite:"menuiserie",produits:["axes"],telephone:"04 50 00 00 00",telephoneSource:null,photos:[],faits:[]};
 else if(p.startsWith("À partir"))r={ton:"sobre",arguments:[],variante:"crepuscule",accrocheMail:"Je n'ai pas trouvé de site à votre nom."};
 else if(p.startsWith("Tu es relecteur"))r={note:8,inexactitudes:[]};
-else{const ok=p.includes("version précédente");r={nom:"Test",metier:"Décolletage",ville:"Cluses",accroche:ok?"Des pièces tournées dans la vallée.":"Le leader des pièces tournées.",description:"Atelier de décolletage installé à Cluses, au service des industriels.",services:[{titre:"Axes",texte:"Axes tournés."},{titre:"Séries",texte:"Petites séries."},{titre:"Reprise",texte:"Opérations de reprise."}],immersif:{titre:"La pièce juste. Dans la vallée.",chapo:"Un atelier de décolletage à Cluses, proche de vos équipes.",histoire:[1,2,3].map(i=>({titre:"Étape "+"abc"[i-1],texte:"Texte."}))}}}
+else{const ok=p.includes("version précédente");r={nom:"Test",metier:"Menuisier",ville:"Gex",accroche:ok?"Des pièces tournées dans la vallée.":"Le leader des pièces tournées.",description:"Atelier de menuiserie installé à Gex, au service des particuliers.",services:[{titre:"Axes",texte:"Axes tournés."},{titre:"Séries",texte:"Petites séries."},{titre:"Reprise",texte:"Opérations de reprise."}],immersif:{variante:"cadre",titre:"La pièce juste. Dans la vallée.",chapo:"Un atelier de menuiserie à Gex, proche de vos projets.",histoire:[1,2,3].map(i=>({titre:"Étape "+"abc"[i-1],texte:"Texte."}))}}}
 console.log(JSON.stringify({result:JSON.stringify(r)}))})`);
   chmodSync(faux, 0o755);
   const cfg = join(d, "config.json");
-  writeFileSync(cfg, JSON.stringify({ ...JSON.parse(readFileSync(join(loop, "config.json"))), recherches: ["x"] }));
-  const env = { ...process.env, LOOP_DATA: join(d, "data"), LOOP_CONFIG: cfg, CLAUDE_BIN: faux, REGISTRE_URL: `${url}/registre`, APP_URL: url, ADMIN_API_KEY: "k".repeat(30), PREVIEW_SECRET: "p", SHEET_WEBHOOK_URL: `${url}/sheet`, SHEET_SECRET: "s3cret" };
+  writeFileSync(cfg, JSON.stringify(JSON.parse(readFileSync(join(loop, "config.json")))));
+  const liste = join(d, "artisans.json");
+  const a_ = (siren, nom, metier = "menuisier", extra = {}) => ({ siren, nom, metier, ville: "GEX", code_postal: "1170", ...extra });
+  writeFileSync(liste, JSON.stringify([a_("111111111", "ALPHA TEST", "Menuisier", { email: "a@a.fr" }), a_("222222222", "=BETA TEST"), a_("333333333", "REFUS"), a_("555555555", "EI"), a_("444444444", "AVOCAT", "avocat")]));
+  const env = { ...process.env, ARTISANS_JSON: liste, LOOP_DATA: join(d, "data"), LOOP_CONFIG: cfg, CLAUDE_BIN: faux, REGISTRE_URL: `${url}/registre`, APP_URL: url, ADMIN_API_KEY: "k".repeat(30), PREVIEW_SECRET: "p", SHEET_WEBHOOK_URL: `${url}/sheet`, SHEET_SECRET: "s3cret" };
   const lancer = (c) => new Promise((ok, ko) => execFile(process.execPath, ["--experimental-strip-types", join(loop, "run.mjs"), c], { env }, (e, out, err) => (e ? ko(new Error(err)) : ok(out + err))));
   try {
     await lancer("jour");
     const g = sheet.onglets.Pipeline;
-    assert.equal(g.length, 3, "l'entreprise opposée à la prospection est exclue");
+    assert.equal(g.length, 5, "en-tête + 4 artisans, le non-artisan est ignoré");
+    for (const s of ["333333333", "555555555"]) assert.equal(g.find((l) => l[0] === s)[8], "écarté");
     const [a, b] = ["111111111", "222222222"].map((s) => g.find((l) => l[0] === s));
     assert.equal(a[8], "à valider");
     assert.equal(a[9], 2, "premier essai refusé, second accepté");
@@ -84,7 +91,18 @@ console.log(JSON.stringify({result:JSON.stringify(r)}))})`);
     const n = publications.length;
     await lancer("decisions");
     assert.equal(publications.length, n, "relancer ne refait rien");
+    immersif = false;
+    const { publier } = await import("../lib/sorties.mjs");
+    Object.assign(process.env, { APP_URL: url, ADMIN_API_KEY: "k" });
+    await assert.rejects(publier("x", "draft", {}), /Fond immersif absent/);
   } finally {
     srv.close();
   }
+});
+
+test("import CSV : encodage réparé, métiers non artisanaux écartés, doublons fusionnés", async () => {
+  const { lireCsv } = await import("../importer.mjs");
+  const { nettoyer } = await import("../lib/artisans.mjs");
+  const r = nettoyer(lireCsv('nom,siren,metier,code_postal,email\n"A, SA",123456789,MaÃ§on,1630,\nA,123456789,Maçon,1630,x@y.fr\nB,987654321,Notaire,1170,'));
+  assert.deepEqual(r.map((a) => [a.metier, a.code_postal, a.email]), [["Maçon", "01630", "x@y.fr"]]);
 });

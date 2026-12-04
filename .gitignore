@@ -7,3 +7,6 @@ node_modules
 next-env.d.ts
 loop/data/
 loop/.env
+# Liste réelle d'artisans : données de contact, dépôt public
+loop/sources/*
+!loop/sources/artisans.exemple.json

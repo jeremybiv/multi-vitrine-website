@@ -1,54 +1,56 @@
-// Étapes 1 et 2 : liste régionale (registre public) puis score d'adéquation.
-import { config, sansAccents } from "./util.mjs";
+// Étapes 1 et 2 : liste régionale d'artisans (JSON du dépôt), score, puis contrôle au registre public.
+import { readFileSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { config, RACINE } from "./util.mjs";
+import { nettoyer } from "./artisans.mjs";
 
 const BASE = () => process.env.REGISTRE_URL || "https://recherche-entreprises.api.gouv.fr/search";
-const TRANCHES = { "01": "1-2", "02": "3-5", "03": "6-9", "11": "10-19", "12": "20-49" };
-const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const TRANCHES = { "00": "0", "01": "1-2", "02": "3-5", "03": "6-9", "11": "10-19", "12": "20-49" };
 
-export function normaliser(r) {
+export function scorer(a) {
+  let s = 40;
+  if (!a.site_url_web) s += 25; // pas de site : cible prioritaire
+  if (a.email) s += 15;
+  if (a.telephone) s += 10;
+  if (config.codesPostauxPrioritaires.includes(a.code_postal)) s += 10;
+  if (a.statut_contact === "introuvable") s -= 5;
+  return Math.max(0, Math.min(100, s));
+}
+
+export function lister() {
+  const f = resolve(RACINE, process.env.ARTISANS_JSON || config.source);
+  if (!existsSync(f)) throw new Error(`Liste absente : ${f} (npm run boucle:importer -- artisans.csv)`);
+  const brut = JSON.parse(readFileSync(f, "utf8"));
+  return nettoyer(Array.isArray(brut) ? brut : (brut.artisans ?? []))
+    .filter((a) => !config.metiers.length || config.metiers.includes(a.metier))
+    .map((a) => ({ ...a, score: scorer(a) }))
+    .sort((a, b) => b.score - a.score || a.siren.localeCompare(b.siren));
+}
+
+// Fiche officielle : renvoie { prospect } ou { exclu: motif }. Une panne lève une erreur (rien n'est construit sans contrôle).
+export function croiser(a, r) {
+  if (!r) return { exclu: "SIREN introuvable au registre" };
+  if (r.etat_administratif !== "A") return { exclu: "Entreprise fermée" };
+  if (r.statut_diffusion === "P") return { exclu: "Entreprise non diffusible" };
+  if (r.opposition_diffusion_commerciale === true) return { exclu: "Opposée à la prospection" };
+  if (String(r.nature_juridique) === "1000" && !config.inclureEntreprisesIndividuelles) return { exclu: "Entreprise individuelle (voir config)" };
   const s = r.siege ?? {};
-  // Non-diffusibles, opposés à la prospection et entreprises individuelles (personnes physiques) : exclus.
-  if (r.etat_administratif !== "A" || r.statut_diffusion === "P" || r.opposition_diffusion_commerciale === true || String(r.nature_juridique) === "1000") return null;
-  if (!config.codesPostaux.includes(s.code_postal)) return null;
-  if (!config.effectifs.includes(r.tranche_effectif_salarie)) return null;
   return {
-    siren: r.siren,
-    nom: r.nom_raison_sociale || r.nom_complet,
-    naf: s.activite_principale || r.activite_principale,
-    commune: s.libelle_commune,
-    codePostal: s.code_postal,
-    adresse: s.adresse,
-    effectif: TRANCHES[r.tranche_effectif_salarie],
-    tranche: r.tranche_effectif_salarie,
-    creation: r.date_creation,
+    prospect: {
+      ...a,
+      commune: s.libelle_commune || a.ville,
+      codePostal: s.code_postal || a.code_postal,
+      adresse: s.adresse || "",
+      naf: s.activite_principale || r.activite_principale || "",
+      effectif: TRANCHES[r.tranche_effectif_salarie] ?? "",
+      creation: r.date_creation,
+    },
   };
 }
 
-export function scorer(p, annee = new Date().getFullYear()) {
-  let s = 40;
-  s += { "01": 5, "02": 15, "03": 20, "11": 25, "12": 15 }[p.tranche] ?? 0;
-  if (/^(25\.62|25\.|28\.|16\.23|43\.|81\.30)/.test(p.naf ?? "")) s += 20; // métiers cibles
-  const age = annee - Number(String(p.creation ?? annee).slice(0, 4));
-  s += age >= 10 ? 10 : age >= 3 ? 5 : 0;
-  if (["74300", "74950", "74460", "74970"].includes(p.codePostal)) s += 5; // coeur de vallée
-  return Math.min(100, s);
-}
-
-export async function lister() {
-  const vus = new Map();
-  for (const q of config.recherches) {
-    for (let page = 1; page <= config.pagesParRecherche; page++) {
-      const u = `${BASE()}?${new URLSearchParams({ q: sansAccents(q), departement: config.departement, etat_administratif: "A", per_page: "25", page: String(page) })}`;
-      const r = await fetch(u, { signal: AbortSignal.timeout(20000) });
-      if (!r.ok) throw new Error(`Registre : HTTP ${r.status} (${q}, page ${page})`);
-      const j = await r.json();
-      for (const e of j.results ?? []) {
-        const p = normaliser(e);
-        if (p && !vus.has(p.siren)) vus.set(p.siren, { ...p, score: scorer(p) });
-      }
-      if (page >= (j.total_pages ?? 1)) break;
-      await pause(200); // limite du service : 7 requêtes par seconde
-    }
-  }
-  return [...vus.values()].sort((a, b) => b.score - a.score);
+export async function verifierRegistre(a) {
+  const r = await fetch(`${BASE()}?${new URLSearchParams({ q: a.siren, per_page: "1" })}`, { signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error(`Registre : HTTP ${r.status}`);
+  const j = await r.json();
+  return croiser(a, (j.results ?? []).find((e) => e.siren === a.siren));
 }

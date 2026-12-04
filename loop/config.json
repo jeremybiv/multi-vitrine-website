@@ -1,9 +1,8 @@
 {
-  "departement": "74",
-  "codesPostaux": ["74300", "74950", "74460", "74970", "74130", "74700", "74800", "74190"],
-  "recherches": ["decolletage", "mecanique de precision", "menuiserie", "chauffage", "paysagiste"],
-  "pagesParRecherche": 3,
-  "effectifs": ["01", "02", "03", "11", "12"],
+  "source": "sources/artisans.json",
+  "metiers": [],
+  "codesPostauxPrioritaires": ["01170", "01210", "01220", "01280", "01630"],
+  "inclureEntreprisesIndividuelles": false,
   "parJour": 5,
   "enParallele": 3,
   "essaisMax": 3,

@@ -6,9 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "boucle:importer": "node loop/importer.mjs",
     "boucle:liste": "node --experimental-strip-types --env-file-if-exists=loop/.env loop/run.mjs liste",
     "boucle:jour": "node --experimental-strip-types --env-file-if-exists=loop/.env loop/run.mjs jour",
     "boucle:decisions": "node --experimental-strip-types --env-file-if-exists=loop/.env loop/run.mjs decisions",
+    "boucle:controler": "node --experimental-strip-types loop/run.mjs controler",
     "boucle:test": "node --test loop/test/boucle.test.mjs"
   },
   "dependencies": {

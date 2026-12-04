@@ -33,7 +33,7 @@ export default function HeroStage({ photo, film, variante }: { photo?: string; f
 
   return (
     <>
-      <div className="stage" ref={ref} aria-hidden="true">
+      <div className="stage" ref={ref} aria-hidden="true" data-fond-immersif={film ? "film" : photo ? "photo" : "decor"}>
         <div className="layer sky" />
         <svg className="layer far" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
           <path d="M0 420 170 270 260 330 420 160 520 290 640 210 770 340 930 90 1010 230 1060 150 1190 320 1310 240 1440 350V600H0Z" />
@@ -45,6 +45,13 @@ export default function HeroStage({ photo, film, variante }: { photo?: string; f
           <video className="layer media" src={film} poster={photo} autoPlay muted loop playsInline />
         ) : (
           photo && <div className="layer media kenburns" style={{ backgroundImage: `url("${photo}")` }} />
+        )}
+        {!film && !photo && (
+          // Sans image : scène en profondeur dessinée aux couleurs du métier.
+          <div className="layer relief">
+            <div className="halo" />
+            <div className="sol" />
+          </div>
         )}
         <div className="layer mist m1" />
         <div className="layer mist m2" />

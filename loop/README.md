@@ -1,12 +1,20 @@
 # Boucle de prospection
 
 ```
-registre 74 → score → 5 à 10 / jour → dossier vérifié → brief → contenu JSON → relecture ─┐
+artisans.json → score → 5 à 10 / jour → contrôle registre → dossier vérifié → brief → contenu JSON → relecture ─┐
                                                               ▲────────── échec ─────────┘ (3 essais max)
 → aperçu privé → ta décision dans le Google Sheet → oui : brouillon de mail · non : mis de côté · non + commentaire : reconstruit
 ```
 
 Claude ne produit que du JSON validé par `lib/content-schema.ts` ; le rendu reste le template du dépôt. **Rien n'est envoyé automatiquement.**
+
+## Agent
+`claude --agent boucle-artisans` puis « lance une itération ». Définition : `.claude/agents/boucle-artisans.md`, relecteur : `.claude/agents/design-reviewer.md`.
+
+## Liste des artisans
+`loop/sources/artisans.json` (format : `artisans.exemple.json`), non commité car le dépôt est public.
+Depuis un CSV : `npm run boucle:importer -- artisans.csv`.
+Seuls les métiers artisanaux reconnus passent ; filtre possible via `metiers` dans la config.
 
 ## Installation (une fois)
 1. Node 22.9 ou plus, Claude Code connecté (`claude`), `npm install`.
@@ -24,7 +32,8 @@ npm run boucle:decisions   # applique tes réponses
 Réglages dans `loop/config.json`. Dossiers et état local dans `loop/data/` (non commité).
 
 ## Garde-fous
-- Exclus : entreprises non diffusibles, opposées à la prospection, entreprises individuelles.
+- Exclus après contrôle au registre : entreprises fermées, non diffusibles, opposées à la prospection, et entreprises individuelles (`inclureEntreprisesIndividuelles: true` pour les inclure).
+- Fond immersif obligatoire en page d'accueil : contrôlé sur le contenu et sur l'aperçu servi.
 - Téléphone et email gardés seulement s'ils figurent dans la page citée.
 - Le relecteur refuse chiffres sans source, labels ou superlatifs inventés, photos hors dossier.
 - Aperçus en brouillon, noindex, bandeau « Démo non officielle ».

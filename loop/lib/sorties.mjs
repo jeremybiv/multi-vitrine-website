@@ -9,7 +9,16 @@ export async function publier(slug, statut, contenu) {
   const r = await fetch(`${base}/api/admin/sites`, { method: "POST", headers, body: JSON.stringify({ slug, status: statut, content: contenu }), signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error(`Publication ${slug} : HTTP ${r.status}`);
   const k = process.env.PREVIEW_SECRET ? `?k=${createHmac("sha256", process.env.PREVIEW_SECRET).update(slug).digest("hex").slice(0, 24)}` : "";
-  return `${base}/preview/${slug}${k}`;
+  const lien = `${base}/preview/${slug}${k}`;
+  if (statut !== "archived") await exigerFondImmersif(lien, bypass);
+  return lien;
+}
+
+// Garde-fou sur la page réellement servie : pas de page d'accueil sans fond immersif.
+export async function exigerFondImmersif(lien, bypass) {
+  const r = await fetch(lien, { headers: bypass ? { "x-vercel-protection-bypass": bypass } : {}, signal: AbortSignal.timeout(30000) });
+  const html = r.ok ? await r.text() : "";
+  if (!html.includes('data-fond-immersif="')) throw new Error(`Fond immersif absent de l'aperçu (HTTP ${r.status}) : version du site à déployer ?`);
 }
 
 async function sheet(action, corps = {}) {
@@ -44,6 +53,6 @@ Rien n'est publié. Si elle vous intéresse, je vous propose 15 minutes pour l'a
 Bien cordialement,
 ${process.env.EXPEDITEUR || ""}
 
-Vos coordonnées proviennent ${r.email ? `de ${r.emailSource}` : "du registre public des entreprises"}. Répondez « stop » et je ne vous recontacterai pas ; la maquette sera supprimée.`;
+Vos coordonnées proviennent ${r.email ? `de ${r.emailSource}` : p.email || p.telephone ? "de notre liste d'artisans de la région" : "du registre public des entreprises"}. Répondez « stop » et je ne vous recontacterai pas ; la maquette sera supprimée.`;
   return { objet, corps };
 }

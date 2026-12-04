@@ -29,6 +29,11 @@ export const css = `
 .sv .snow{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 90px,#fff,transparent),radial-gradient(2px 2px at 220px 170px,rgba(255,255,255,.8),transparent);background-size:260px 220px;opacity:.5;animation:snow 14s linear infinite}
 @keyframes snow{from{background-position:0 0,0 0,0 0}to{background-position:40px 440px,-30px 220px,20px 220px}}
 .sv .veil{background:var(--veil)}
+.sv .relief{perspective:600px;overflow:hidden;translate:calc(var(--mx)*-18px) calc(var(--sc)*70px)}
+.sv .halo{position:absolute;left:50%;top:18%;width:70vmax;height:70vmax;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent,#E9B568) 75%,transparent),transparent 62%);animation:halo 9s ease-in-out infinite alternate}
+@keyframes halo{from{transform:scale(.85);opacity:.55}to{transform:scale(1.1) translateY(-4%);opacity:.95}}
+.sv .sol{position:absolute;left:-50%;right:-50%;bottom:-10%;height:55%;transform:rotateX(68deg);transform-origin:50% 100%;background-image:linear-gradient(color-mix(in srgb,var(--accent,#E9B568) 55%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent,#E9B568) 55%,transparent) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);animation:sol 6s linear infinite}
+@keyframes sol{to{background-position:0 80px,0 0}}
 
 .sv .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:22px 40px}
 .v-cadre .nav{padding:18px 22px}
