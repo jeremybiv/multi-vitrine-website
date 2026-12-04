@@ -65,8 +65,8 @@ console.log(JSON.stringify({result:JSON.stringify(r)}))})`);
   const cfg = join(d, "config.json");
   writeFileSync(cfg, JSON.stringify(JSON.parse(readFileSync(join(loop, "config.json")))));
   const liste = join(d, "artisans.json");
-  const a_ = (siren, nom, metier = "menuisier", extra = {}) => ({ siren, nom, metier, ville: "GEX", code_postal: "1170", ...extra });
-  writeFileSync(liste, JSON.stringify([a_("111111111", "ALPHA TEST", "Menuisier", { email: "a@a.fr" }), a_("222222222", "=BETA TEST"), a_("333333333", "REFUS"), a_("555555555", "EI"), a_("444444444", "AVOCAT", "avocat")]));
+  const a_ = (siren, nom, metier = "menuisier", extra = {}) => ({ siren, nom, metier, ville: "GEX", code_postal: "1170", matched_google: nom, ...extra });
+  writeFileSync(liste, JSON.stringify([a_("111111111", "ALPHA TEST", "Menuisier", { email: "a@a.fr" }), a_("222222222", "=BETA TEST"), a_("333333333", "REFUS"), a_("555555555", "EI"), a_("444444444", "AVOCAT", "avocat"), a_("666666666", "SANS PRESENCE", "menuisier", { matched_google: "" })]));
   const env = { ...process.env, ARTISANS_JSON: liste, LOOP_DATA: join(d, "data"), LOOP_CONFIG: cfg, CLAUDE_BIN: faux, REGISTRE_URL: `${url}/registre`, APP_URL: url, ADMIN_API_KEY: "k".repeat(30), PREVIEW_SECRET: "p", SHEET_WEBHOOK_URL: `${url}/sheet`, SHEET_SECRET: "s3cret" };
   const lancer = (c) => new Promise((ok, ko) => execFile(process.execPath, ["--experimental-strip-types", join(loop, "run.mjs"), c], { env }, (e, out, err) => (e ? ko(new Error(err)) : ok(out + err))));
   try {

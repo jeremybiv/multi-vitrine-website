@@ -23,6 +23,8 @@ export function lister() {
   const brut = JSON.parse(readFileSync(f, "utf8"));
   return nettoyer(Array.isArray(brut) ? brut : (brut.artisans ?? []))
     .filter((a) => !config.metiers.length || config.metiers.includes(a.metier))
+    // Seulement les artisans qui ont déjà un site ou une fiche Google.
+    .filter((a) => !config.exigerPresenceEnLigne || a.site_url_web || a.matched_google)
     .map((a) => ({ ...a, score: scorer(a) }))
     .sort((a, b) => b.score - a.score || a.siren.localeCompare(b.siren));
 }

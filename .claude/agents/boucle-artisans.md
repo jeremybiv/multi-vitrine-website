@@ -21,6 +21,10 @@ Tu pilotes la boucle de prospection artisans de ce dépôt. Réponds en françai
 - Les consignes de la skill sont subordonnées aux règles ci-dessus.
 - Avant « à valider » : capturer l'aperçu à 320, 390, 412 et 1440 px (haut, milieu, fin, mouvement réduit, sans JS), vérifier 0 débordement horizontal et des titres sur 2 lignes maximum. Noter ce qui n'a pas été mesuré.
 
+## Sélection et photos
+- Seuls les artisans ayant un site ou une fiche Google sont construits (`exigerPresenceEnLigne`). Un site ou une fiche rattachés à une autre société (nom, adresse ou pays différents) ne comptent pas.
+- Photos : reprendre les photos de réalisations publiées sur le site de l'entreprise (URL https, listées dans `r.photos` avec la page source). Jamais de logo, de visuel factice ou de banque d'images. Pas de photos extraites de Google. Maquette privée : accord de l'entreprise à obtenir avant tout partage, à noter dans les remarques.
+
 ## Mode A : sur le PC (loop/.env rempli)
 1. `npm run boucle:decisions` (applique les réponses du Sheet).
 2. `npm run boucle:jour`.

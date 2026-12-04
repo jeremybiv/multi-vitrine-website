@@ -70,7 +70,7 @@ export function controler(contenu, p, r) {
   const c = x.data, problemes = [];
   const preuves = sansAccents(JSON.stringify([p, r.activite, r.produits, r.faits]));
   const { photos, theme, telephone, email, adresse, immersif, ...reste } = c;
-  const textes = sansAccents(JSON.stringify([reste, immersif.titre, immersif.chapo, immersif.surtitre, immersif.histoire, immersif.chiffres]));
+  const textes = sansAccents(JSON.stringify([reste, immersif.titre, immersif.chapo, immersif.surtitre, immersif.histoire.map(({ photo, ...h }) => h), immersif.chiffres]));
   for (const m of new Set(textes.match(INTERDITS) ?? [])) if (!preuves.includes(m)) problemes.push(`Affirmation sans preuve : « ${m} »`);
   const connus = new Set(preuves.match(/\d+/g) ?? []);
   connus.add(String(new Date().getFullYear() - Number(String(p.creation).slice(0, 4))));

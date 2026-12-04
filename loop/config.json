@@ -17,5 +17,6 @@
     "depot": "https://github.com/jeremybiv/open-expert-packs",
     "commit": "3a19abd86b08dd22322d996a0172b92a75358dc1",
     "skill": "dist/skills/cinematic-scroll-story"
-  }
+  },
+  "exigerPresenceEnLigne": true
 }
