@@ -41,3 +41,7 @@ Réglages dans `loop/config.json`. Dossiers et état local dans `loop/data/` (no
 
 ## Modèles visuels
 `/modeles/panorama`, `/modeles/cadre`, `/modeles/crepuscule` (entreprises fictives). Un film de fond s'ajoute via `immersif.film` (MP4 https).
+
+## Variante cinéma (défaut de la boucle)
+`immersif.variante = "cinema"` : scène fixe, caméra liée au scroll, 5 chapitres, décor dessiné sans photo du dossier. Les règles UI viennent de la skill `cinematic-scroll-story` du dépôt privé open-expert-packs : `npm run boucle:pack` (commit figé dans `config.json`, copie locale dans `loop/data/`, non commitée).
+Non repris : séquence d'images sur canvas (pas de rushes), génération IA payante, mesures Lighthouse et test sur téléphone réel.

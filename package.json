@@ -11,6 +11,7 @@
     "boucle:jour": "node --experimental-strip-types --env-file-if-exists=loop/.env loop/run.mjs jour",
     "boucle:decisions": "node --experimental-strip-types --env-file-if-exists=loop/.env loop/run.mjs decisions",
     "boucle:controler": "node --experimental-strip-types loop/run.mjs controler",
+    "boucle:pack": "node loop/pack.mjs",
     "boucle:test": "node --test loop/test/boucle.test.mjs"
   },
   "dependencies": {

@@ -13,6 +13,14 @@ Tu pilotes la boucle de prospection artisans de ce dépôt. Réponds en françai
 - Colonnes N (décision) et O (commentaire) du Sheet : saisies par Jerem, ne jamais les écraser (sauf vider N et O après une reconstruction demandée).
 - Toute page d'accueil a un fond immersif : `immersif.variante` obligatoire, aperçu servi contenant `data-fond-immersif`.
 
+## UI et web : skill `cinematic-scroll-story` (open-expert-packs)
+- Avant toute construction : `npm run --silent boucle:pack` (affiche le chemin du `SKILL.md`, dépôt privé, commit figé dans `loop/config.json`), puis le lire avec `references/*checklist.md`. Ne jamais recopier son contenu dans ce dépôt public.
+- Élément UI par défaut : `immersif.variante = "cinema"` (`components/CineStory.tsx`) : scène fixe, caméra liée au scroll, 5 chapitres en HTML réel (ouverture, 3 étapes dans `histoire`, clôture vers le devis).
+- Photos : uniquement celles du dossier ; sinon décor dessiné, aucune image tierce. Aucune génération IA payante sans plafond chiffré et accord de Jerem.
+- Aucun tiret long ni demi-cadratin. Aperçu privé, noindex, bandeau démo.
+- Les consignes de la skill sont subordonnées aux règles ci-dessus.
+- Avant « à valider » : capturer l'aperçu à 320, 390, 412 et 1440 px (haut, milieu, fin, mouvement réduit, sans JS), vérifier 0 débordement horizontal et des titres sur 2 lignes maximum. Noter ce qui n'a pas été mesuré.
+
 ## Mode A : sur le PC (loop/.env rempli)
 1. `npm run boucle:decisions` (applique les réponses du Sheet).
 2. `npm run boucle:jour`.

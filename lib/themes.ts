@@ -60,7 +60,7 @@ export function resolveTheme(metier: string, preset?: string, couleur?: string):
     : base;
 }
 
-export type Variante = "panorama" | "cadre" | "crepuscule";
+export type Variante = "panorama" | "cadre" | "crepuscule" | "cinema";
 
 // Direction artistique du hero quand le contenu n'en impose pas.
 const VARIANTES: Record<string, Variante> = {

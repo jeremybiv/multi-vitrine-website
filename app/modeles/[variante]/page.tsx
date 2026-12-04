@@ -16,6 +16,7 @@ const EXEMPLES = {
   panorama: { nom: "Atelier Exemple", metier: "Paysagiste", immersif: { variante: "panorama", titre: "Du jardin. Jusqu'aux cimes.", chiffres: [{ valeur: "74", label: "Haute-Savoie, notre terrain" }, { valeur: "3", label: "étapes du devis à la pose" }] } },
   cadre: { nom: "Maison Exemple", metier: "Chauffagiste", immersif: { variante: "cadre", titre: "La chaleur face aux sommets", surtitre: "Respirez" } },
   crepuscule: { nom: "Usinage Exemple", metier: "Décolletage de précision", immersif: { variante: "crepuscule", titre: "La précision veille dans la vallée." } },
+  cinema: { nom: "Fournil Exemple", metier: "Menuisier", immersif: { variante: "cinema", titre: "Le bois prend forme. À Cluses.", surtitre: "Menuiserie", histoire: [{ titre: "Le relevé", texte: "Les cotes et les contraintes du lieu sont notées sur place avant tout dessin." }, { titre: "L'atelier", texte: "Les pièces sont débitées, ajustées puis assemblées avant de partir en pose." }, { titre: "La pose", texte: "Installation, réglages et nettoyage, puis un dernier tour avec vous." }] } },
 } as const;
 
 export default async function Modele({ params }: { params: Promise<{ variante: string }> }) {

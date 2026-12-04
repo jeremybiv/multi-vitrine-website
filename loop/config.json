@@ -1,10 +1,21 @@
 {
   "source": "sources/artisans.json",
   "metiers": [],
-  "codesPostauxPrioritaires": ["01170", "01210", "01220", "01280", "01630"],
+  "codesPostauxPrioritaires": [
+    "01170",
+    "01210",
+    "01220",
+    "01280",
+    "01630"
+  ],
   "inclureEntreprisesIndividuelles": false,
   "parJour": 5,
   "enParallele": 3,
   "essaisMax": 3,
-  "noteMinimale": 7
+  "noteMinimale": 7,
+  "pack": {
+    "depot": "https://github.com/jeremybiv/open-expert-packs",
+    "commit": "3a19abd86b08dd22322d996a0172b92a75358dc1",
+    "skill": "dist/skills/cinematic-scroll-story"
+  }
 }

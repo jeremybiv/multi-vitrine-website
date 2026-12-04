@@ -45,15 +45,15 @@ export function scoreFinal(p, r) {
 export const briefer = (p, r) => claude(`À partir de ce dossier uniquement, rédige un brief de marque. ${NON_FIABLE}
 Registre : ${JSON.stringify(p)}
 Recherche : ${JSON.stringify(r)}
-JSON attendu : {"ton": string, "couleur": "#rrggbb"|null, "arguments": [3 arguments de vente tirés des faits], "variante": "panorama"|"cadre"|"crepuscule", "accrocheMail": "une phrase concrète sur ce qui manque à leur présence en ligne"}
-panorama = plein air, grand angle ; cadre = chaleureux, intérieur ; crepuscule = technique, haut de gamme.`);
+JSON attendu : {"ton": string, "couleur": "#rrggbb"|null, "arguments": [3 arguments de vente tirés des faits], "variante": "cinema"|"panorama"|"cadre"|"crepuscule", "accrocheMail": "une phrase concrète sur ce qui manque à leur présence en ligne"}
+cinema = défaut (récit cinématique au scroll, 3 étapes qui forment un vrai parcours) ; panorama = plein air, grand angle ; cadre = chaleureux, intérieur ; crepuscule = technique, haut de gamme.`);
 
 export async function construire(p, r, brief, remarques = []) {
   const brut = await claude(`Tu produis le contenu JSON d'un site vitrine immersif. Tu n'écris aucun code. ${NON_FIABLE}
 Registre : ${JSON.stringify(p)}
 Dossier vérifié : ${JSON.stringify(r)}
 Brief : ${JSON.stringify(brief)}
-Règles : français ; aucun fait, chiffre, label, certification, nom de personne ou superlatif absent du dossier ; telephone et email recopiés du dossier ou omis ; adresse = celle du registre ; "equipe" vide ; photos = uniquement des url du dossier.
+Règles : français ; aucun fait, chiffre, label, certification, nom de personne ou superlatif absent du dossier ; telephone et email recopiés du dossier ou omis ; adresse = celle du registre ; "equipe" vide ; photos = uniquement des url du dossier ; aucun tiret long ni demi-cadratin ; "immersif.variante" = "cinema" sauf demande contraire.
 Format : {"nom","metier","ville","accroche"(10-140),"description"(40-600),"services":[2 à 6, uniquement des prestations prouvées, {"titre","texte"(max 240)}],"zone":[],"adresse"?,"telephone"?,"email"?,"photos":[],"faq":[0 à 4 {"q","r"}],
 "immersif":{"variante","titre"(8-60, deux phrases courtes qui évoquent le métier et le lieu),"chapo"(30-200),"surtitre"?(max 40),"chiffres":[0 à 3 {"valeur"(max 8),"label"(max 48)}],"histoire":[3 {"titre"(max 60),"texte"(max 280)}]},
 "theme":{"couleur"?}}
@@ -78,6 +78,7 @@ export function controler(contenu, p, r) {
   if (telephone && telCanonique(telephone) !== telCanonique(r.telephone)) problemes.push("Téléphone non vérifié : le retirer");
   if (email && email.toLowerCase() !== r.email) problemes.push("Email non vérifié : le retirer");
   if (adresse && sansAccents(adresse) !== sansAccents(p.adresse)) problemes.push("Adresse différente du registre");
+  if (/[\u2013\u2014]/.test(JSON.stringify(c))) problemes.push("Tiret long ou demi-cadratin : le remplacer");
   if (c.equipe.length) problemes.push("Noms de personnes : vider equipe");
   if (photos.some((u) => !r.photos.some((q) => q.url === u))) problemes.push("Photo hors dossier");
   if (immersif.film) problemes.push("Film non fourni par le dossier : le retirer");

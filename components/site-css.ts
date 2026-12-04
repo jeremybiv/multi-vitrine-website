@@ -147,6 +147,57 @@ export const css = `
 .sv footer .giant{font:var(--hw) clamp(40px,9vw,120px)/1 var(--heading);margin:0 0 28px;overflow-wrap:anywhere}
 .sv footer .end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:.65}
 
+.v-cinema{--pg:#0C111B;--ink:#EEF1F5;--card:#161D2B;--btn:#F1F3F6;--btnink:#0C111B;--heading:"Archivo Variable","Arial Black",sans-serif;--hw:800}
+.sv .cine{position:relative;color:#fff;isolation:isolate}
+.sv .cstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0;background:#0C111B}
+.sv .cine{--p:0}
+.sv .cstage>*{position:absolute}
+.sv .ciel{inset:0;opacity:0;transition:opacity 1.1s}.sv .ciel.on{opacity:1}
+.sv .g0{background:linear-gradient(180deg,#0b1226,#2a3a68 45%,#8a5f7a 68%,#e08a5c)}
+.sv .g1{background:linear-gradient(180deg,#1c2b50,#6d5a78 60%,#e09a72)}
+.sv .g2{background:linear-gradient(180deg,#3f6d9e,#9cc0d8 65%,#e6e2cf)}
+.sv .g3{background:linear-gradient(180deg,#2c4a78,#c68a6a 65%,#f0b978)}
+.sv .g4{background:linear-gradient(180deg,#0a1024,#232c52 60%,color-mix(in srgb,var(--accent) 55%,#1a1c30))}
+.sv .astre{left:62%;top:30%;width:24vmax;height:24vmax;border-radius:50%;background:radial-gradient(circle,#fff6e2 0 18%,color-mix(in srgb,var(--accent) 70%,transparent) 34%,transparent 68%);transform:translate3d(calc(var(--p)*-26vw),calc(var(--p)*-190vh + var(--p)*var(--p)*150vh),0)}
+.sv .crete{left:0;bottom:0;width:100%;height:100%;transform-origin:58% 78%;will-change:transform}
+.sv .c1{fill:#46567f;opacity:.95;transform:scale(calc(1 + var(--p)*.22)) translateY(calc(var(--p)*2%))}
+.sv .c2{fill:#1d2942;transform:scale(calc(1 + var(--p)*.7)) translateY(calc(var(--p)*7%))}
+.sv .c3{fill:#0b101c;transform:scale(calc(1 + var(--p)*1.7)) translateY(calc(var(--p)*16%))}
+.sv .film{inset:0;transform:scale(calc(1.04 + var(--p)*.22)) translateY(calc(var(--p)*-2%))}
+.sv .vue{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s}.sv .vue.on{opacity:1}
+.sv .voile{inset:0;background:linear-gradient(90deg,rgba(6,9,16,.82),rgba(6,9,16,.45) 48%,rgba(6,9,16,.05))}
+.sv .marques{right:20px;top:50%;translate:0 -50%;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sv .marques li{width:3px;height:22px;border-radius:3px;background:rgba(255,255,255,.3);transition:background .3s,height .3s}
+.sv .marques li.on{background:#fff;height:38px}
+.sv .chapitres{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
+.sv .chap{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px 56px}
+.sv .chap.ouverture{padding-top:0;justify-content:flex-start}
+.sv .chap.ouverture .nav{margin:0 -56px;padding-top:44px}
+.sv .chap.ouverture .texte{margin:auto 0}
+.sv .chap .texte{max-width:620px;text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.sv .kicker{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;opacity:.9}
+.sv .chap h1,.sv .chap h2{font-stretch:112%;line-height:.98;letter-spacing:-.015em;text-wrap:balance;margin-bottom:20px}
+.sv .chap h1{font-size:clamp(29px,5.4vw,80px)}
+.sv .chap.ouverture .texte{max-width:860px}
+.v-cinema .brand{min-height:44px}
+.sv .chap.final .bar input,.sv .chap.final .bar select{min-height:44px;text-shadow:none}
+.sv .chap.final .bar{text-shadow:none}
+.sv .chap .btn{min-height:44px}
+.sv .chap h2{font-size:clamp(30px,4.6vw,68px)}
+.sv .chap p{font-size:17px;max-width:460px;margin:0 0 28px}
+.sv .chap .btn{display:inline-block;text-shadow:none}
+.sv .suite{display:block;margin-top:34px;font-size:12px;opacity:.75}
+.sv .chap.final .bar{margin:6px 0 0;max-width:820px}
+.sv .still{display:none;overflow:hidden}.sv .still svg{width:100%;height:100%}
+.sv .chap.final .bar button{background:#0C111B;color:#fff}
+.v-cinema .acts{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border-radius:999px;padding:4px}
+.v-cinema .acts .cta{background:#fff;color:#0C111B}
+.v-cinema .acts a{min-height:44px;display:inline-flex;align-items:center}
+.v-cinema .links a{padding:12px 0}
+.v-cinema .links{grid-column:2}
+.v-cinema .brand{grid-column:1}
+.v-cinema .burger button{min-width:44px;min-height:44px}
+
 @media (max-width:900px){
  .sv .nav{grid-template-columns:1fr auto;padding:16px 18px}
  .sv .links,.sv .acts{display:none}
@@ -168,6 +219,22 @@ export const css = `
  .sv .screen{top:36px;height:36vh;z-index:1}
  .sv .story li{min-height:46vh;padding-top:30vh}
  .sv .contact,.sv .row2{grid-template-columns:1fr}
+ .sv .voile{background:linear-gradient(0deg,rgba(6,9,16,.9),rgba(6,9,16,.55) 55%,rgba(6,9,16,.15))}
+ .sv .chap{padding:90px 20px 56px;justify-content:flex-end}
+ .sv .chap.ouverture{padding-top:0}
+ .sv .chap.ouverture .nav{margin:0 -20px;padding-top:40px}
+ .sv .chap.ouverture .texte{margin:auto 0 0}
+ .sv .chap.final .bar{margin:6px 0 0}
+ .sv .marques{right:8px;top:38%}
+}
+@media (prefers-reduced-motion:reduce){
+ .sv .cstage{display:none}
+ .sv .chapitres{margin-top:0}
+ .sv .chap{min-height:0;padding-top:32px;padding-bottom:48px;background:#0C111B}
+ .sv .chap:nth-child(even){background:#161D2B}
+ .sv .chap.ouverture{padding-top:0}
+ .sv .chap .still{display:block;height:34svh;border-radius:18px;margin:24px 0;background-size:cover;background-position:center}
+ .sv .chap.ouverture .texte{margin:0}
 }
 @media (prefers-reduced-motion:reduce){.sv *{animation:none!important;transition:none!important}}
 `;

@@ -23,7 +23,7 @@ export const SiteContent = z.object({
   // Hero immersif et récit au scroll (tout est optionnel : un ancien contenu reste valide).
   immersif: z
     .object({
-      variante: z.enum(["panorama", "cadre", "crepuscule"]).optional(),
+      variante: z.enum(["panorama", "cadre", "crepuscule", "cinema"]).optional(),
       titre: z.string().min(8).max(60).optional(), // gros titre, ex. "Usiné au micron. Au pied du Môle."
       chapo: z.string().min(30).max(200).optional(),
       surtitre: z.string().max(40).optional(),
