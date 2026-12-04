@@ -66,6 +66,15 @@ ${remarques.length ? `La version précédente a été refusée. Corrige : ${JSON
 
 const INTERDITS = /\b(n[°o] ?1|leader|meilleur\w*|certifie\w*|rge|qualibat|iso ?\d{4}|decennale|24 ?h ?\/ ?24|7 ?j ?\/ ?7|gratuit\w*|lorem|garanti\w*)\b/g;
 
+// Film : seulement celui déclaré dans le dossier ; une vidéo générée doit être signalée au visiteur.
+export function controlerFilm(immersif, film) {
+  const { film: url, filmImage, filmMention } = immersif;
+  if (!url && !filmImage) return [];
+  if (!film || url !== film.url || filmImage !== film.image) return ["Film non fourni par le dossier : le retirer"];
+  if (film.origine === "ia" && !/\bIA\b/.test(filmMention ?? "")) return ["Film généré par IA : filmMention doit le dire"];
+  return [];
+}
+
 // Contrôle déterministe : exactitude d'abord, forme ensuite.
 export function controler(contenu, p, r) {
   const x = SiteContent.safeParse(contenu);
@@ -85,7 +94,7 @@ export function controler(contenu, p, r) {
   if (c.equipe.length) problemes.push("Noms de personnes : vider equipe");
   if (photos.some((u) => !r.photos.some((q) => q.url === u))) problemes.push("Photo hors dossier");
   for (const u of photos) if (!assezGrande(r.photos.find((q) => q.url === u))) problemes.push(`Photo trop petite ou non mesurée (1000 x 500 minimum) : ${u}`);
-  if (immersif.film) problemes.push("Film non fourni par le dossier : le retirer");
+  problemes.push(...controlerFilm(immersif, r.film));
   if (!immersif.variante) problemes.push("immersif.variante manquante : le fond immersif de la page d'accueil est obligatoire");
   if (!immersif.titre) problemes.push("immersif.titre manquant");
   if (!immersif.chapo) problemes.push("immersif.chapo manquant");

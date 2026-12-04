@@ -115,3 +115,13 @@ test("import CSV : encodage réparé, métiers non artisanaux écartés, doublon
   const r = nettoyer(lireCsv('nom,siren,metier,code_postal,email\n"A, SA",123456789,MaÃ§on,1630,\nA,123456789,Maçon,1630,x@y.fr\nB,987654321,Notaire,1170,'));
   assert.deepEqual(r.map((a) => [a.metier, a.code_postal, a.email]), [["Maçon", "01630", "x@y.fr"]]);
 });
+
+test("film : déclaré dans le dossier, et signalé s'il est généré par IA", async () => {
+  const { controlerFilm } = await import("../lib/etapes.mjs");
+  const film = { url: "https://x.test/a.mp4", image: "https://x.test/a.jpg", origine: "ia" };
+  const immersif = { film: film.url, filmImage: film.image, filmMention: "Vidéo d'illustration générée par IA" };
+  assert.deepEqual(controlerFilm(immersif, film), []);
+  assert.deepEqual(controlerFilm({}, undefined), []);
+  assert.equal(controlerFilm(immersif, undefined).length, 1);
+  assert.equal(controlerFilm({ ...immersif, filmMention: "" }, film).length, 1);
+});

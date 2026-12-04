@@ -231,6 +231,9 @@ export const css = `
 .sv .cine.avec{background:#0C111B}
 .sv .cine.avec .ciel{display:none}
 .sv .cine.avec .film{left:44%;transform:scale(calc(1 + var(--p)*.05))}
+.sv .cine .boucle{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% center;transition:opacity .9s}
+.sv .cine .boucle.cache{opacity:0}
+.sv .cine .mentionfilm{display:block;margin-top:14px;font-size:12px;opacity:.75}
 .sv .cine .mur{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;transition:opacity .4s}
 .sv .cine .mur.cache{opacity:0}
 .sv .cine .mur .rang{flex:1;display:flex;width:120%;margin-left:-20%}

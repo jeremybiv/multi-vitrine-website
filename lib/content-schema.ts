@@ -29,6 +29,8 @@ export const SiteContent = z.object({
       surtitre: z.string().max(40).optional(),
       chiffres: z.array(z.object({ valeur: z.string().max(8), label: z.string().max(48) })).max(3).default([]),
       film: z.string().url().startsWith("https://").optional(), // boucle MP4 muette de quelques secondes
+      filmImage: z.string().url().startsWith("https://").optional(), // image fixe : chargement et mouvement réduit
+      filmMention: z.string().max(60).optional(), // ex. "Vidéo d'illustration générée par IA" (obligatoire si IA)
       histoire: z.array(z.object({ titre: z.string().max(60), texte: z.string().max(280), photo: z.string().url().startsWith("https://").optional() })).max(4).default([]),
     })
     .default({}),

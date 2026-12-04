@@ -66,6 +66,7 @@ export default function SiteView({ site }: { site: SiteRecord }) {
           header={entete} titre={im.titre ?? c.accroche} chapo={chapo} surtitre={im.surtitre ?? c.metier}
           nom={c.nom} ville={c.ville} services={services} etapes={etapes} photos={c.photos}
           geste={c.theme?.preset === "maconnerie" ? "mur" : undefined}
+          film={im.film ? { src: im.film, image: im.filmImage, mention: im.filmMention } : undefined}
         />
       ) : (
         <>

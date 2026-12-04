@@ -14,6 +14,7 @@ type Props = {
   etapes: Etape[];
   photos: string[]; // photos du dossier uniquement ; vide = décor dessiné
   geste?: "mur"; // intro de 4 s sur la première photo, propre au métier
+  film?: { src: string; image?: string; mention?: string }; // boucle vidéo du premier écran
 };
 
 const RANGS = 9, BRIQUES = 5;
@@ -35,9 +36,15 @@ function Mur({ cache }: { cache: boolean }) {
 }
 
 // Variante « cinéma » : une scène fixe, la caméra avance avec le scroll, 5 chapitres en HTML réel par-dessus.
-export default function CineStory({ header, titre, chapo, surtitre, nom, ville, services, etapes, photos, geste }: Props) {
+export default function CineStory({ header, titre, chapo, surtitre, nom, ville, services, etapes, photos, geste, film }: Props) {
   const ref = useRef<HTMLElement>(null);
   const [actif, setActif] = useState(0);
+  const [joue, setJoue] = useState(false);
+  // La vidéo n'est demandée que si le visiteur accepte les animations et n'économise pas ses données.
+  useEffect(() => {
+    const eco = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (film && !eco && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setJoue(true);
+  }, [film]);
   const corps = etapes.slice(0, 3);
   const n = corps.length + 2;
 
@@ -76,7 +83,10 @@ export default function CineStory({ header, titre, chapo, surtitre, nom, ville, 
     };
   }, [n]);
 
-  const plan = (i: number) => (photos.length ? { backgroundImage: `url("${photos[i % photos.length]}")` } : undefined);
+  const plan = (i: number) => {
+    const src = i === 0 && film?.image ? film.image : photos[i % photos.length];
+    return photos.length ? { backgroundImage: `url("${src}")` } : undefined;
+  };
   const fixe = (i: number) => (
     <div className={`still g${i}`} style={plan(i)} aria-hidden="true">
       {!photos.length && (
@@ -91,12 +101,13 @@ export default function CineStory({ header, titre, chapo, surtitre, nom, ville, 
 
   return (
     <section className={photos.length ? "cine avec" : "cine"} id="accueil" ref={ref}>
-      <div className="cstage" aria-hidden="true" data-fond-immersif={photos.length ? "photo" : "decor"}>
+      <div className="cstage" aria-hidden="true" data-fond-immersif={photos.length ? (film ? "film" : "photo") : "decor"}>
         {Array.from({ length: n }, (_, i) => <div key={i} className={`ciel g${i}${i <= actif ? " on" : ""}`} />)}
         {photos.length ? (
           <div className="film">
             {Array.from({ length: n }, (_, i) => <div key={i} className={`vue${i <= actif ? " on" : ""}`} style={plan(i)} />)}
-            {geste === "mur" && <Mur cache={actif > 0} />}
+            {film && joue && <video className={`boucle${actif ? " cache" : ""}`} src={film.src} poster={film.image} autoPlay muted loop playsInline preload="auto" />}
+            {geste === "mur" && !film && <Mur cache={actif > 0} />}
           </div>
         ) : (
           <>
@@ -120,6 +131,7 @@ export default function CineStory({ header, titre, chapo, surtitre, nom, ville, 
             <p>{chapo}</p>
             <a className="btn" href="#contact">Demander un devis</a>
             <span className="suite" aria-hidden="true">Faites défiler</span>
+            {film?.mention && <small className="mentionfilm">{film.mention}</small>}
           </div>
         </div>
         {corps.map((e, i) => (
