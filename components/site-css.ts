@@ -231,6 +231,17 @@ export const css = `
 .sv .cine.avec{background:#0C111B}
 .sv .cine.avec .ciel{display:none}
 .sv .cine.avec .film{left:44%;transform:scale(calc(1 + var(--p)*.05))}
+.sv .cine .mur{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;transition:opacity .4s}
+.sv .cine .mur.cache{opacity:0}
+.sv .cine .mur .rang{flex:1;display:flex;width:120%;margin-left:-20%}
+.sv .cine .mur .rang:nth-child(even){margin-left:-8%}
+.sv .cine .mur i{flex:1;background:#0C111B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);animation:brique .6s cubic-bezier(.2,.7,.2,1) forwards}
+.sv .cine .mur b{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,196,128,.32) 50%,transparent 65%);transform:translateX(-100%);animation:lumiere 1.4s ease-in-out 2.8s forwards}
+.sv .cine .film:has(.mur) .vue:first-child{animation:travelling 4.2s cubic-bezier(.2,.6,.2,1) both}
+@keyframes brique{40%{box-shadow:inset 0 0 0 2px var(--accent);opacity:1}to{opacity:0;transform:translateY(-14px)}}
+@keyframes lumiere{to{transform:translateX(100%)}}
+@keyframes travelling{from{scale:1.14}to{scale:1}}
+@media (prefers-reduced-motion: reduce){.sv .cine .mur{display:none}.sv .cine .film:has(.mur) .vue:first-child{animation:none}}
 .sv .cine.avec .voile{background:linear-gradient(180deg,rgba(6,9,16,.6),transparent 130px)}
 .sv .cine.avec .chap .texte{max-width:calc(44vw - 88px);text-shadow:none}
 .sv .cine.avec .chap h1{font-size:clamp(29px,3.4vw,56px)}

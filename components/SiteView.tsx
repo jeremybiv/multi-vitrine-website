@@ -65,6 +65,7 @@ export default function SiteView({ site }: { site: SiteRecord }) {
         <CineStory
           header={entete} titre={im.titre ?? c.accroche} chapo={chapo} surtitre={im.surtitre ?? c.metier}
           nom={c.nom} ville={c.ville} services={services} etapes={etapes} photos={c.photos}
+          geste={c.theme?.preset === "maconnerie" ? "mur" : undefined}
         />
       ) : (
         <>

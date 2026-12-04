@@ -13,10 +13,29 @@ type Props = {
   services: string[];
   etapes: Etape[];
   photos: string[]; // photos du dossier uniquement ; vide = décor dessiné
+  geste?: "mur"; // intro de 4 s sur la première photo, propre au métier
 };
 
+const RANGS = 9, BRIQUES = 5;
+
+// Le mur se monte de bas en haut : chaque brique découvre un morceau de la photo (CSS seul, 4 s, une fois).
+function Mur({ cache }: { cache: boolean }) {
+  return (
+    <div className={`mur${cache ? " cache" : ""}`}>
+      {Array.from({ length: RANGS }, (_, r) => (
+        <div key={r} className="rang">
+          {Array.from({ length: BRIQUES }, (_, c) => (
+            <i key={c} style={{ animationDelay: `${((RANGS - 1 - r) * 0.34 + c * 0.07).toFixed(2)}s` }} />
+          ))}
+        </div>
+      ))}
+      <b />
+    </div>
+  );
+}
+
 // Variante « cinéma » : une scène fixe, la caméra avance avec le scroll, 5 chapitres en HTML réel par-dessus.
-export default function CineStory({ header, titre, chapo, surtitre, nom, ville, services, etapes, photos }: Props) {
+export default function CineStory({ header, titre, chapo, surtitre, nom, ville, services, etapes, photos, geste }: Props) {
   const ref = useRef<HTMLElement>(null);
   const [actif, setActif] = useState(0);
   const corps = etapes.slice(0, 3);
@@ -77,6 +96,7 @@ export default function CineStory({ header, titre, chapo, surtitre, nom, ville, 
         {photos.length ? (
           <div className="film">
             {Array.from({ length: n }, (_, i) => <div key={i} className={`vue${i <= actif ? " on" : ""}`} style={plan(i)} />)}
+            {geste === "mur" && <Mur cache={actif > 0} />}
           </div>
         ) : (
           <>
