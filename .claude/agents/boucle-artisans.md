@@ -25,6 +25,8 @@ Tu pilotes la boucle de prospection artisans de ce dépôt. Réponds en françai
 - Seuls les artisans ayant un site ou une fiche Google sont construits (`exigerPresenceEnLigne`). Un site ou une fiche rattachés à une autre société (nom, adresse ou pays différents) ne comptent pas.
 - Photos : reprendre les photos de réalisations publiées sur le site de l'entreprise (URL https, listées dans `r.photos` avec la page source). Jamais de logo, de visuel factice ou de banque d'images. Pas de photos extraites de Google. Maquette privée : accord de l'entreprise à obtenir avant tout partage, à noter dans les remarques.
 
+- Qualité des photos : prendre les versions grand format (pages de réalisations), mesurer chacune (`largeur`, `hauteur` dans `r.photos`, 1000 x 500 minimum). Les regarder avant de publier. Si les images ou le rendu n'ont pas pu être vus, ne pas mettre « à valider » : statut « à vérifier » et le dire.
+
 ## Mode A : sur le PC (loop/.env rempli)
 1. `npm run boucle:decisions` (applique les réponses du Sheet).
 2. `npm run boucle:jour`.

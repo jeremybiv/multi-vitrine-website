@@ -71,7 +71,7 @@ export default function CineStory({ header, titre, chapo, surtitre, nom, ville, 
   );
 
   return (
-    <section className="cine" id="accueil" ref={ref}>
+    <section className={photos.length ? "cine avec" : "cine"} id="accueil" ref={ref}>
       <div className="cstage" aria-hidden="true" data-fond-immersif={photos.length ? "photo" : "decor"}>
         {Array.from({ length: n }, (_, i) => <div key={i} className={`ciel g${i}${i <= actif ? " on" : ""}`} />)}
         {photos.length ? (

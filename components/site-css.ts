@@ -227,6 +227,30 @@ export const css = `
  .sv .chap.final .bar{margin:6px 0 0}
  .sv .marques{right:8px;top:38%}
 }
+/* Avec des photos : l'image reste nette à côté du texte, qui repose sur un fond plein. */
+.sv .cine.avec{background:#0C111B}
+.sv .cine.avec .ciel{display:none}
+.sv .cine.avec .film{left:44%;transform:scale(calc(1 + var(--p)*.05))}
+.sv .cine.avec .voile{background:linear-gradient(180deg,rgba(6,9,16,.6),transparent 130px)}
+.sv .cine.avec .chap .texte{max-width:calc(44vw - 88px);text-shadow:none}
+.sv .cine.avec .chap h1{font-size:clamp(29px,3.4vw,56px)}
+.sv .cine.avec .chap h2{font-size:clamp(28px,3vw,48px)}
+.sv .cine.avec .chap.final .bar{flex-direction:column;align-items:stretch;border-radius:20px}
+.sv .cine.avec .chap.final .bar label{flex:none;border-right:0;border-bottom:1px solid rgba(128,128,140,.25)}
+@media (max-width:900px){
+ .sv .cine.avec .film{left:0;bottom:38%}
+ .sv .cine.avec .chap{padding:90px 12px 16px}
+ .sv .cine.avec .chap.ouverture{padding-top:0;min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}
+ .v-cinema .brand small{display:block;margin-left:0}
+ .sv .cine.avec .chap.ouverture .nav{margin:0 -12px}
+ .sv .cine.avec .chap .texte{max-width:none;background:#0C111B;border-radius:20px;padding:20px 18px}
+ .sv .cine.avec .chap .texte p{margin-bottom:18px}
+ .sv .cine.avec .chap .suite{display:none}
+ .sv .cine.avec .chap.final .bar{margin:10px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+ .sv .cine.avec .chap .texte{max-width:620px;padding:0;background:none}
+}
 @media (prefers-reduced-motion:reduce){
  .sv .cstage{display:none}
  .sv .chapitres{margin-top:0}

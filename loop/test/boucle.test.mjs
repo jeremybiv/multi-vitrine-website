@@ -100,6 +100,15 @@ console.log(JSON.stringify({result:JSON.stringify(r)}))})`);
   }
 });
 
+test("photos : les miniatures sont refusées", async () => {
+  const { dimensions, assezGrande } = await import("../lib/images.mjs");
+  const png = (l, h) => { const b = Buffer.alloc(32); b.writeUInt32BE(0x89504e47, 0); b.writeUInt32BE(l, 16); b.writeUInt32BE(h, 20); return b; };
+  assert.equal(assezGrande(dimensions(png(75, 75))), false);
+  assert.equal(assezGrande(dimensions(png(772, 1024))), true);
+  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0, 17, 8, 3, 0x2a, 7, 0x80, 3, 0, 0, 0]);
+  assert.deepEqual(dimensions(jpeg), { largeur: 1920, hauteur: 810 });
+});
+
 test("import CSV : encodage réparé, métiers non artisanaux écartés, doublons fusionnés", async () => {
   const { lireCsv } = await import("../importer.mjs");
   const { nettoyer } = await import("../lib/artisans.mjs");
