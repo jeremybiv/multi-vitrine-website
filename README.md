@@ -24,6 +24,7 @@ Le nom de domaine appelé détermine le site (middleware), le contenu vient d'un
 - `lib/content-schema.ts` : contrat du JSON généré par Claude
 - `components/SiteView.tsx` : template immersif (3 variantes), piloté par le JSON
 - `components/althea/` : gabarit `modele: "althea"`, copie de la maquette Lovable (textes via `vitrine`, `services[].detail/points`, photos : hero puis une par prestation). Exemple fictif : `/modeles/althea`
+  `immersif.variante: "cinema"` y ajoute une séquence cinématique par produit (AltheaCine) et des animations au scroll (AltheaMotion).
 - `lib/db.ts` : accès Neon
 - `db/schema.sql` : tables prospects, sites, domains, leads
 

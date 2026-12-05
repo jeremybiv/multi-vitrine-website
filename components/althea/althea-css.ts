@@ -153,6 +153,69 @@ html{scroll-behavior:smooth}
 }
 @media (min-width:768px) and (max-width:900px){.al .desk{gap:14px}.al .desk .btn.ghost{display:none}.al .logo span{display:none}}
 @media (min-width:1312px){.al header nav{padding:0}}
+/* Option cinématique (immersif.variante "cinema") */
+.al .progres{position:fixed;top:0;left:0;height:3px;width:100%;z-index:70;background:var(--orange);transform-origin:0 50%;transform:scaleX(var(--lu,0))}
+.al .hero.cinema .bg{transform:translateY(calc(var(--sc,0)*12%)) scale(calc(1 + var(--sc,0)*.06));animation:alZoom 4s cubic-bezier(.2,.6,.2,1) backwards}
+.al .hero.cinema .in{opacity:calc(1 - var(--sc,0)*1.2)}
+.al .volets{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.al .volets i{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(to bottom,hsl(210 100% 17%) 0 26px,hsl(210 100% 11%) 26px 30px,hsl(210 100% 23%) 30px 32px);box-shadow:0 0 40px rgba(0,0,0,.5);animation:alVoletG 1.7s cubic-bezier(.75,0,.2,1) .25s forwards}
+.al .volets i:first-child{left:0}
+.al .volets i:last-child{right:0;animation-name:alVoletD}
+.al .cine{--p:0;background:hsl(210 100% 10%);color:#fff}
+.al .cine .plan{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:96px 16px;overflow:hidden;isolation:isolate}
+.al .cine .ambiance{position:absolute;inset:-40px;z-index:-1;background-size:cover;background-position:center;filter:blur(28px) brightness(.28) saturate(.8)}
+.al .cine .cadre{width:100%;max-width:800px;justify-self:center;align-self:center;aspect-ratio:4/3;overflow:hidden;border-radius:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);background:linear-gradient(135deg,var(--primary),var(--accent))}
+.al .cine .cadre img{width:100%;height:100%;object-fit:cover}
+.al .cine .recit{align-self:center;width:100%;max-width:560px;justify-self:center}
+.al .cine .num{display:block;font:700 14px/20px var(--head);color:var(--orange);letter-spacing:.12em;margin-bottom:12px}
+.al .cine .num i{font-style:normal;color:rgba(255,255,255,.5)}
+.al .cine h2{font-size:34px;line-height:1.1;margin-bottom:16px}
+.al .cine .recit p{color:rgba(255,255,255,.88);margin-bottom:20px}
+.al .cine ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-bottom:28px}
+.al .cine li{display:flex;gap:8px;align-items:baseline;font-size:14px;line-height:20px}
+.al .cine li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.al .cine.live{height:calc(var(--n)*100vh + 20vh)}
+.al .cine.live .scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.al .cine.live .plan{position:absolute;inset:0;align-content:center;padding:92px 16px 52px;gap:20px;visibility:hidden;transition:visibility 0s .9s;z-index:0}
+.al .cine.live .plan.passe{visibility:visible;z-index:1;transition:none}
+.al .cine.live .plan.on{visibility:visible;z-index:2;transition:clip-path .85s cubic-bezier(.75,0,.2,1);clip-path:inset(0 0 0 0)}
+.al .cine.live .plan:not(.on):not(.passe){clip-path:inset(100% 0 0 0);transition:clip-path .85s cubic-bezier(.75,0,.2,1),visibility 0s .85s;z-index:3}
+.al .cine.live .plan:first-child{clip-path:none}
+.al .cine.live .ambiance{background-color:hsl(210 100% 10%)}
+.al .cine.live .plan{background:hsl(210 100% 10%)}
+.al .cine.live .cadre img{transform:scale(calc(1.01 + clamp(0,var(--p)*var(--n) - var(--i,0),1)*.07))}
+.al .cine.live .recit>*{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.al .cine.live .plan.on .recit>*{opacity:1;transform:none;transition-delay:.4s}
+.al .cine.live .plan.on .recit>:nth-child(3){transition-delay:.48s}
+.al .cine.live .plan.on .recit>:nth-child(4){transition-delay:.56s}
+.al .cine.live .plan.on .recit>:nth-child(5){transition-delay:.64s}
+.al .cine .rail{position:absolute;z-index:4;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:4px}
+.al .cine .rail button{width:44px;height:28px;display:flex;align-items:center}
+.al .cine .rail button:before{content:"";width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.3);transition:background .3s}
+.al .cine .rail button.on:before{background:var(--orange)}
+@media (max-width:1023px){
+ .al .cine .rail{bottom:44px}
+ .al .cine.live .cadre{max-height:34vh;aspect-ratio:auto;height:34vh}
+ .al .cine.live h2{font-size:28px;margin-bottom:10px}
+ .al .cine.live .num{margin-bottom:6px}
+ .al .cine.live .recit p{font-size:15px;line-height:22px;margin-bottom:14px}
+ .al .cine.live ul{margin-bottom:18px}
+}
+@media (max-height:700px) and (max-width:1023px){
+ .al .cine.live ul{display:none}
+ .al .cine.live .cadre{height:30vh}
+ .al .cine.live .plan{padding-top:84px;gap:14px}
+}
+@media (min-width:1024px){
+ .al .cine .plan{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding:96px 48px}
+ .al .cine.live .plan{padding:96px 48px 56px;align-content:stretch}
+ .al .cine .cadre{order:2;max-height:calc(100svh - 176px);width:min(800px,100%,calc((100svh - 176px)*4/3))}
+ .al .cine h2{font-size:52px}
+}
+@keyframes alVoletG{to{transform:translateX(-101%)}}
+@keyframes alVoletD{to{transform:translateX(101%)}}
+@keyframes alZoom{from{scale:1.12}to{scale:1}}
+@media (prefers-reduced-motion:reduce){.al .volets{display:none}}
 @keyframes alUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @keyframes alFade{from{opacity:0}to{opacity:1}}
 @keyframes alBounce{0%,100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}

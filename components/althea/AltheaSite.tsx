@@ -6,10 +6,12 @@ import "@fontsource/open-sans/400.css";
 import "@fontsource/open-sans/500.css";
 import "@fontsource/open-sans/600.css";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import AltheaCine from "./AltheaCine";
 import AltheaForm from "./AltheaForm";
 import AltheaHeader from "./AltheaHeader";
 import { AltheaProducts } from "./AltheaProducts";
 import AltheaHero from "./AltheaHero";
+import AltheaMotion from "./AltheaMotion";
 import { css } from "./althea-css";
 import { Facebook, Instagram, Linkedin } from "./reseaux";
 import type { SiteRecord } from "@/lib/db";
@@ -25,6 +27,9 @@ export default function AltheaSite({ site }: { site: SiteRecord }) {
   const sous = v.sousMarque ?? c.metier;
   const libelle = v.libelle ?? "Produits";
   const tel = c.telephone?.replace(/\s/g, "");
+  // immersif.variante "cinema" ajoute au gabarit la séquence cinématique et les animations au scroll.
+  const cinema = c.immersif.variante === "cinema";
+  const produits = c.services.map((s, i) => ({ ...s, photo: c.photos[i + 1] }));
   const nav: [string, string][] = [["Accueil", "#accueil"], [libelle, "#produits"]];
   if (c.equipe.length) nav.push(["Équipe", "#equipe"]);
   nav.push(["Contact", "#contact"]);
@@ -47,12 +52,13 @@ export default function AltheaSite({ site }: { site: SiteRecord }) {
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <AltheaHeader marque={marque} sous={sous} nav={nav} espacePro={v.espacePro} />
       <main>
-        <AltheaHero titre={c.accroche} sousTitre={v.sousTitre ?? c.metier} photo={c.photos[0]} libelle={libelle} />
+        <AltheaHero titre={c.accroche} sousTitre={v.sousTitre ?? c.metier} photo={c.photos[0]} libelle={libelle} cinema={cinema} />
+        {cinema && <AltheaCine plans={produits} libelle={libelle} />}
 
         <section id="produits" className="pad muted">
           <div className="box">
             <div className="head"><h2>Nos {libelle}</h2><p>{v.introServices ?? "Nos solutions sur mesure, pour particuliers et professionnels."}</p></div>
-            <AltheaProducts produits={c.services.map((s, i) => ({ ...s, photo: c.photos[i + 1] }))} />
+            <AltheaProducts produits={produits} />
           </div>
         </section>
 
@@ -99,6 +105,8 @@ export default function AltheaSite({ site }: { site: SiteRecord }) {
           </div>
         </section>
       </main>
+
+      {cinema && <AltheaMotion />}
 
       <footer>
         <div className="box pad">
