@@ -2,6 +2,7 @@ import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/bodoni-moda";
 import "@fontsource-variable/manrope";
 import "@fontsource/instrument-serif";
+import AltheaSite from "./althea/AltheaSite";
 import CineStory from "./CineStory";
 import ContactForm from "./ContactForm";
 import HeroStage from "./HeroStage";
@@ -13,6 +14,7 @@ import type { SiteRecord } from "@/lib/db";
 import { resolveTheme, resolveVariante, pexels } from "@/lib/themes";
 
 export default function SiteView({ site }: { site: SiteRecord }) {
+  if (site.content.modele === "althea") return <AltheaSite site={site} />;
   const c = site.content;
   const im = c.immersif;
   const t = resolveTheme(c.metier, c.theme.preset, c.theme.couleur);
